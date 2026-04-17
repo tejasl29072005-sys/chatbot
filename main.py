@@ -4,7 +4,6 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import wikipedia
 
-# ------------------ KNOWLEDGE BASE ------------------
 questions = [
     "hello", "hi", "hey",
     "how are you",
@@ -29,7 +28,6 @@ answers = [
 
 vectorizer = TfidfVectorizer()
 
-# ------------------ RESPONSE FUNCTION ------------------
 def get_response(user_input):
     try:
         all_texts = questions + [user_input]
@@ -47,13 +45,11 @@ def get_response(user_input):
     except:
         return "😅 Sorry, I couldn't find a good answer."
 
-# ------------------ GUI ------------------
 window = tk.Tk()
 window.title("AI Chatbot 🤖")
 window.geometry("600x700")
-window.configure(bg="#000000")  # black background
+window.configure(bg="#000000")  
 
-# Chat area
 chat_area = scrolledtext.ScrolledText(
     window,
     wrap=tk.WORD,
@@ -64,7 +60,6 @@ chat_area = scrolledtext.ScrolledText(
 )
 chat_area.pack(padx=10, pady=10, fill=tk.BOTH, expand=True)
 
-# Input box
 user_input = tk.Entry(
     window,
     font=("Arial", 14),
@@ -86,7 +81,6 @@ def send_message(event=None):
     user_input.delete(0, tk.END)
     chat_area.yview(tk.END)
 
-# Only Enter key (no button)
 user_input.bind("<Return>", send_message)
 
 window.mainloop()
